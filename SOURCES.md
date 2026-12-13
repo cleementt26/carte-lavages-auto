@@ -1,3 +1,7 @@
+# Mise à jour du 13 décembre 2026
+
+Le [fabricant du robot de Louvigny](https://360-wash.com/blog/nouveau-robot-360-wash-louvigny) confirme le remplacement du robot sans brosse en octobre 2026. La [station](https://www.station-lavage-caen-louvigny.fr/) décrit également un portique SoftCare et des pistes haute pression. La fiche 1007 est conservée pour les trois méthodes. L’ancien point 5 est retiré des recherches en attente. Deux autres centres sans contact, à La Frénaye et Pugnac, sont documentés dans [les ajouts](SOURCES-AUTRES.md).
+
 # Sources et contrôle du 23 septembre 2026
 
 46 stations documentées, dont 28 liens vers une fiche Google Maps identifiée. Les articles du blog 360° Wash recoupés le 23 septembre attestent quatre robots déjà présents sur la carte ; deux liens de fiches et leurs positions ont été précisés. Aucun nouveau pin n'a été créé à partir des installations sans accès public établi ou dont le robot actuel est incertain.
@@ -8,7 +12,6 @@ Le contrôle est documentaire, pas une inspection sur place. Une fiche Google Ma
 
 ## Entrées mises en attente
 
-- Station de Lavage Caen Louvigny : installation historique confirmée, mais le site actuel indique un portique SoftCare à rouleaux : https://www.station-lavage-caen-louvigny.fr/.
 - Lavage automobile Riom : Le fabricant mentionne Riom, mais identité et adresse exacte du centre non corroborées.
 - Thomas Wash Meximieux : robot historique confirmé, mais la station de la rue Simone-Veil a été reprise par Elite Lavage en 2024 ; maintien du robot non confirmé. https://www.pappers.fr/entreprise/elite-lavage-meximieux-928861566
 - Car Wash 43 : nom sur la carte fabricant, plusieurs adresses et reprise de l'établissement de Saint-Maurice-de-Lignon en 2026 ; identifier la piste et l'équipement actuels. https://www.pappers.fr/entreprise/mattwash-100601418

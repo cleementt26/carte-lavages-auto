@@ -1,30 +1,44 @@
-# Carte des lavages auto
+# LavageAuto
 
-Carte indépendante de 1 125 stations affichées en France (1 137 fiches conservées), avec recherche, favoris, géolocalisation et itinéraire.
+[Ouvrir la carte](https://cleementt26.github.io/carte-lavages-auto/)
 
-## Méthodes de lavage
+Carte interactive des stations de lavage en France. Le site fonctionne en HTML, CSS et JavaScript, sans compilation ni compte utilisateur.
 
-- Sans contact automatique : 46 stations avec programme sans brosses documenté.
-- Rouleaux automatique : 973 stations.
-- Haute pression manuelle : 386 stations, avec lance utilisée soi-même.
-- Detailing professionnel : 30 centres dont les programmes décrivent le lustrage manuel et/ou le traitement des micro-rayures.
+## Base du 13 décembre 2026
 
-Les 12 fiches sans méthode suffisamment documentée sont conservées dans les données mais ne sont affichées ni sur la carte, ni dans les résultats ou compteurs. Aucune catégorie « À confirmer » n’est proposée.
+La carte présente 1 135 stations sur 1 147 fiches conservées. Les 12 fiches dont la méthode reste indéterminée ne sont pas affichées. Les contrôles sont documentaires. Les sources et les dates figurent dans chaque fiche. Les données ne décrivent pas la disponibilité en temps réel.
 
-Comptage au 30 septembre 2026. Une station peut proposer plusieurs méthodes : ces nombres ne s’additionnent pas. Total Wash est une enseigne ; ses 1 084 centres sont répartis dans les méthodes selon les équipements et programmes de leurs localisateurs officiels.
+| Méthode | Stations |
+| --- | ---: |
+| Sans contact automatique | 49 |
+| Rouleaux automatiques | 973 |
+| Haute pression manuelle | 394 |
+| Detailing professionnel | 30 |
 
-## Données
+Une station peut proposer plusieurs méthodes. Les chiffres ci-dessus excluent les compléments communautaires chargés à la demande.
 
-`stations.json` conserve la base sans contact automatique. `stations-autres.json` ajoute les centres documentés individuellement. `stations-totalwash.json` contient l’import officiel du 29 septembre 2026. Voir les fichiers `SOURCES*.md` pour les preuves et limites. Les compléments OpenStreetMap sont communautaires.
+La mise à jour ajoute dix centres et documente le nouveau robot sans brosse de Louvigny. Elle conserve les identifiants historiques et la clé locale des favoris `wash2-favorites`.
 
-## Publication
+## Utilisation
 
-GitHub Pages : https://cleementt26.github.io/carte-lavages-auto/
+- La recherche accepte un nom, une adresse, un code postal, le numéro ou le nom du département. Les accents, tirets et abréviations St et Ste sont pris en compte.
+- Les méthodes se combinent par union et les équipements par intersection. Un équipement absent des données n’est pas garanti absent sur place.
+- Déplacer la carte puis choisir « Rechercher dans cette zone » limite la liste à la vue courante. Sur téléphone, le bouton « Liste » ou un glissement sur la poignée permet de déplier les résultats.
+- « Mon trajet » calcule un itinéraire et retient les stations à une distance de 1 à 30 km du tracé. Cette distance est géométrique et ne mesure pas un détour routier.
+- Les notes et favoris sont locaux au navigateur et au domaine. Le lien partagé d’une station de la base porte son identifiant, par exemple `#station=1001`. Les notes et la position n’y figurent pas.
+- La géolocalisation est déclenchée sur demande. Le tri autour d’un point utilise la distance à vol d’oiseau.
 
-Application statique : servir ce dossier en HTTP pour le développement, par exemple `python3 -m http.server 8080`. Aucun secret ni backend requis. Les services tiers de cartographie et d’itinéraire peuvent être temporairement indisponibles.
+## Données et dépendances
 
-## Recherche complémentaire du 30 septembre 2026
+- [Stations historiques sans contact](SOURCES.md) dans `stations.json` et [ajouts individuels](SOURCES-AUTRES.md) dans `stations-autres.json`.
+- [Total Wash](SOURCES-TOTALWASH.md) dans `stations-totalwash.json`, import du 29 septembre 2026 et reclassement du 30 septembre. Les catégories reflètent les programmes et équipements publiés, indépendamment de l’enseigne.
+- [Natural Earth](https://www.naturalearthdata.com/), domaine public. Pays au 1:10 millions via QGIS, routes, cours d’eau et relief ombré. Les fichiers `france.json` et `relief.webp` sont limités à l’Europe occidentale pour la vue nationale.
+- [OpenStreetMap](https://www.openstreetmap.org/copyright), données sous ODbL. Tuiles détaillées au zoom local et points communautaires via Overpass avec confirmation explicite de la lance haute pression en libre-service.
+- Géoplateforme et Nominatim pour les lieux, OSRM pour les trajets. Ces services externes peuvent être temporairement indisponibles.
+- Leaflet 1.9.4 et Leaflet.markercluster 1.5.3, licences incluses dans `leaflet.LICENSE` et `leaflet.markercluster.LICENSE`. Plus Jakarta Sans, licence OFL dans ``.
 
-Les 231 fiches auparavant non classées ont été relues individuellement. Recoupement avec le répertoire public du localisateur TotalEnergies : correspondances par nom, adresse et coordonnées, avec revue des cas ambigus. 219 fiches reclassées, 12 masquées. Les codes ROLLOVER et JET_WASH désignent respectivement les rouleaux et la haute pression. Le detailing exige un programme manuel décrivant une finition précise ; un simple code MANUAL ne suffit pas. Les équipements référencés ne garantissent pas la disponibilité des programmes au moment du déplacement. Les fermetures signalées lors de la vérification sont mentionnées dans les fiches.
+## Développement
 
-Voir `RECLASSEMENT-20260930.json` pour les sources et la décision de chaque fiche. Les compléments OpenStreetMap sans méthode explicite sont également masqués.
+Servir ce dossier en HTTP, par exemple avec `python3 -m http.server 8080`, puis ouvrir [la carte locale](http://localhost:8080/). Les chemins relatifs permettent de déployer le même dossier à la racine d’un domaine ou dans un sous-répertoire GitHub Pages.
+
+Vérifier la syntaxe des scripts avec `node --check app.js`, `node --check atlas.js` et `node --check route.js`. Pour contrôler une mise à jour, comparer les résultats de « Haute-Savoie » et « 74 », ouvrir la station 3001, tester les favoris et rouvrir le lien de la fiche sur mobile. Les tests de trajet nécessitent un accès réseau.

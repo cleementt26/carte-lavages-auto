@@ -3,273 +3,252 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#07111d">
-  <meta name="description" content="Carte des lavages auto — rouleaux, haute pression manuelle, lavage à la main et sans contact automatique en France.">
-  <title>Carte des lavages auto — Trouver le bon lavage auto</title>
-  <link rel="preconnect" href="https://unpkg.com">
-  <link rel="preconnect" href="https://tile.openstreetmap.org">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
-  <link rel="stylesheet" href="styles.css?v=polish-20261001">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Trouve une station de lavage auto en France. Compare le sans contact automatique, les rouleaux, la haute pression et le detailing. Repère les équipements et les arrêts sur ton trajet.">
+  <title>LavageAuto — Carte des stations de lavage en France</title>
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="preload" href="jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="leaflet.css">
+  <link rel="stylesheet" href="MarkerCluster.css">
+  <link rel="stylesheet" href="styles.css?v=26-12-13">
+  <link rel="stylesheet" href="route.css?v=26-12-13">
+  <script defer src="leaflet.js"></script>
+  <script defer src="leaflet.markercluster.js"></script>
+  <script defer src="route.js?v=26-12-13"></script>
+  <script defer src="atlas.js?v=26-12-13"></script>
+  <script defer src="app.js?v=26-12-13"></script>
 </head>
 <body>
-  <div class="app-shell">
-    <header class="topbar">
-      <a class="brand" href="#" id="brandHome" aria-label="Revenir à la carte nationale">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 28 28"><path d="M14 2.5C10.2 7.4 6.5 11.8 6.5 17a7.5 7.5 0 0 0 15 0c0-5.2-3.7-9.6-7.5-14.5Z"/><path d="M10.5 17.5c.5 2.2 1.8 3.4 4 3.7"/></svg>
-        </span>
-        <span class="brand-copy">
-          <strong>Carte des <b>lavages auto</b></strong>
-          <small>Choisis ta méthode de lavage.</small>
-        </span>
-      </a>
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden">
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2Zm6-2v16m6-14v16"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="5" cy="18" r="2.6"/><circle cx="19" cy="6" r="2.6"/><path d="M7.6 18H17a3 3 0 0 0 0-6H7a3 3 0 0 1 0-6h9.4"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.2 5.3a5.6 5.6 0 0 0-7.9 0l-.3.4-.3-.4a5.6 5.6 0 1 0-7.9 7.9l8.2 8 8.2-8a5.6 5.6 0 0 0 0-7.9Z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 4q6-2 10 1.5Q16 2 22 4v15q-6-2-10 1.5Q8 17 2 19Zm10 1.5v15"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.6" cy="10.6" r="7.5"/><path d="m16.1 16.1 5 5"/></symbol>
+  <symbol id="i-locate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M8 20V4m-5 5 5-5 5 5m3-5v16m-5-5 5 5 5-5"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-nav" viewBox="0 0 24 24"><path d="M3 11 21 3l-8 18-2-8Z" fill="currentColor"/></symbol>
+  <symbol id="i-direction" viewBox="0 0 24 24"><path d="M2.8 10.4 10.4 2.8q1.6-1.6 3.2 0l7.6 7.6q1.6 1.6 0 3.2l-7.6 7.6q-1.6 1.6-3.2 0l-7.6-7.6q-1.6-1.6 0-3.2Z"/><path d="M8.5 14.5V12a1 1 0 0 1 1-1h6m-2.3-2.3 2.3 2.3-2.3 2.3"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M3 7h3m6 0h9M3 17h9m6 0h3"/><circle cx="9" cy="7" r="2.8"/><circle cx="15" cy="17" r="2.8"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M4 12h16m-8-8v16"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+  <symbol id="i-fit" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5Zm0 4 10 5 10-5M2 16l10 5 10-5"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M8 9H5a1 1 0 0 0-1 1v10q0 1 1 1h14q1 0 1-1V10q0-1-1-1h-3M12 14V2m-4 4 4-4 4 4"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6L9 15M9 5H5q-1 0-1 1v13q0 1 1 1h13q1 0 1-1v-5"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="m15 5 4 4M4 20l5-1L21 7a2 2 0 0 0 0-3l-1-1a2 2 0 0 0-3 0L5 15Z"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5" stroke-width="2.3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  <symbol id="i-sort" viewBox="0 0 24 24"><path d="M3 6h18M3 12h12M3 18h6"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></symbol>
+  <symbol id="i-contactless" viewBox="0 0 24 24"><path d="M3 20V7q0-3 3-3h12q3 0 3 3v13M7 16h10v4H7Zm0 0 2-4h6l2 4M8 7l-1 2m5-2v2m4-2 1 2"/></symbol>
+  <symbol id="i-rollers" viewBox="0 0 24 24"><rect x="3" y="5" width="6" height="14" rx="2"/><rect x="15" y="5" width="6" height="14" rx="2"/><path d="m3 11 6-3m-6 8 6-3m6-2 6-3m-6 8 6-3M6 3v2m12-2v2M6 19v2m12-2v2"/></symbol>
+  <symbol id="i-pressure" viewBox="0 0 24 24"><path d="m4 3 5 2-1 3-5-1zm5 3 6 3 2-3-7-3m5 6-3 6-3-1 2-7m1 8c0 6 8 7 8 2m-4-9 5 1m-6 1 4 3"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M10 4q0 8 8 8-8 0-8 8 0-8-8-8 8 0 8-8Zm9-2v6m-3-3h6m-3 11v5m-2.5-2.5h5"/></symbol>
+</svg>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="glass" x2="0.3" y2="1"><stop stop-color="#f8ffff"/><stop offset="1" stop-color="#9adcff"/></linearGradient>
+    <linearGradient id="paint" x2="0.2" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="currentColor" stop-opacity=".5"/></linearGradient>
+    <g id="auto" fill="white" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M18 37v6q0 2 2 2h3q2 0 2-2v-6m22 0v6q0 2 2 2h3q2 0 2-2v-6" fill="currentColor"/>
+      <path d="M19 30l-3.5-2m37.5 2 3.5-2M18 41q-2-1-2-3v-4q0-2 4-5l4-8q.8-2 4-2h16q3 0 4 2l4 8q4 3 4 5v4q0 3-3 3Z"/>
+      <path d="m22 29 3-6q1-2 3-2h16q2 0 3 2l3 6Z" fill="url(#glass)" stroke-width="1.5"/>
+      <path d="m29 27 3-4m0 4 3-4" stroke="white" stroke-width="1.5"/>
+      <path d="M17 33q19-4 38 0v6H17Z" fill="url(#paint)" stroke="none"/>
+      <path d="m21 34 5 1m25-1-5 1m-15 2h10"/>
+    </g>
+    <g id="brush">
+      <rect x="7" y="12" width="12" height="30" rx="4" fill="currentColor"/>
+      <path d="m7 22 12-6m-12 13 12-6M7 36l12-6m-9 12 9-5" stroke="white" stroke-opacity=".72" stroke-width="2.4"/>
+    </g>
+    <path id="shine" d="M0-9Q1.5-1.6 8 0 1.5 1.6 0 9-1.6 1.6-8 0-1.6-1.6 0-9" fill="currentColor"/>
+  </defs>
+  <symbol id="art-contactless" viewBox="0 0 72 52">
+    <ellipse cx="36" cy="46" rx="30" ry="3" fill="currentColor" opacity=".14"/>
+    <path d="M10 44V13q0-7 7-7h38q7 0 7 7v31" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+    <path d="M29 5.7h14" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="m22 12-3 6m10-6-1 3m8-3v3m7-3 1 3m6-3 3 6M15 22l3 2m39-2-3 2" stroke="#38c9ff" stroke-width="2.6" stroke-linecap="round"/>
+    <use href="#auto"/>
+  </symbol>
+  <symbol id="art-rollers" viewBox="0 0 72 52">
+    <ellipse cx="36" cy="46" rx="31" ry="3" fill="currentColor" opacity=".15"/>
+    <path d="M13 44V11q0-4 4-4h38q4 0 4 4v33" stroke="currentColor" fill="none" stroke-width="3"/>
+    <rect x="22" y="4" width="28" height="9.5" rx="4" fill="currentColor"/>
+    <path d="m26 5 4 7m3-7 4 7m3-7 4 7" stroke="white" stroke-width="2" opacity=".65"/>
+    <use href="#auto" transform="translate(4 5) scale(.89)"/><use href="#brush"/><use href="#brush" x="46"/>
+  </symbol>
+  <symbol id="art-pressure" viewBox="0 0 72 52">
+    <g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M16 28c-7 11 1 20 12 17 6-1 9-1 15 0" fill="none" stroke-width="2.8"/>
+      <path d="m17 16-6-4 3-6 17 6 3 5-2 6-5-2q-1 7-8 5l-2 6-6-2Z" fill="currentColor" stroke-width="2"/>
+      <path d="m22 18-2 5q4 2 5-4Z" fill="white" stroke="none"/>
+      <path d="M32 19 51 27" stroke-width="3"/><path d="m47 23 7 2-3 7-6-4Z" fill="currentColor"/>
+      <path d="m18 11 10 4" stroke="white" stroke-width="2"/>
+      <path d="m56 29 10 2m-11 2 10 6m-13-3 7 8" stroke-width="2.7" stroke="#35cbb6"/>
+    </g>
+    <use href="#shine" transform="translate(51 10) scale(.67)"/>
+  </symbol>
+  <symbol id="art-hand" viewBox="0 0 72 52">
+    <ellipse cx="36" cy="46" rx="26" ry="3" fill="currentColor" opacity=".14"/>
+    <use href="#auto" transform="translate(-4 0)"/>
+    <use href="#shine" transform="translate(51 14) scale(1.27)"/><use href="#shine" transform="translate(62 28) scale(.64)"/><use href="#shine" transform="translate(22 10) scale(.6)"/>
+  </symbol>
+</svg>
 
-      <div class="topbar-center">
-        <label class="global-search" for="stationSearch">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>
-          <input id="stationSearch" type="search" autocomplete="off" placeholder="Ville, station ou code postal…">
-          <button id="clearSearch" type="button" aria-label="Effacer la recherche" hidden>×</button>
-        </label>
-      </div>
-
-      <div class="header-actions">
-        <span class="verified" title="La base conserve une source publique pour chaque station"><i></i> Base documentée</span>
-        <button class="icon-button" id="locateButton" type="button" title="Me localiser" aria-label="Me localiser">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
-        </button>
-      </div>
-    </header>
-
-    <main class="workspace">
-      <aside class="panel" id="mobilePanel" aria-label="Recherche et stations">
-        <div class="mobile-sheet-header">
-          <span class="sheet-handle" aria-hidden="true"></span>
-          <div>
-            <strong>Carte des lavages auto</strong>
-            <small id="mobileSheetCount">Chargement…</small>
-          </div>
-          <button class="mobile-sheet-close" id="mobilePanelClose" type="button" aria-label="Fermer le panneau">
-            <svg class="close-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
-          </button>
+  <header>
+    <a class="brand row" href="./" id="home" aria-label="LavageAuto, accueil"><img src="logo.svg" width="47" height="46" alt=""><span>Lavage<b>Auto</b></span></a>
+    <nav>
+      <button id="explore" aria-pressed="true"><svg class="ico" aria-hidden="true"><use href="#i-map"/></svg> Explorer</button>
+      <button id="favorites" aria-pressed="false" aria-label="Mes favoris" title="Mes favoris"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg> <span>Favoris</span><em id="favCount" hidden></em></button>
+      <button id="guide" title="Guide du lavage" aria-label="Guide du lavage"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg> <span>Guide du lavage</span></button>
+    </nav>
+    <button class="primary" id="plan"><svg class="ico" aria-hidden="true"><use href="#i-route"/></svg> <span>Mon trajet</span></button>
+  </header>
+  <main>
+    <section class="search-panel" aria-label="Recherche et filtres">
+      <div class="between intro"><h1 id="pageTitle">Trouver une station</h1></div>
+      <div class="row search-row">
+        <div class="search row"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
+          <input type="search" enterkeyhint="search" id="query" autocomplete="off" placeholder="Ville, code postal ou station…" aria-label="Rechercher une ville, un code postal ou une station">
+          <button class="icon-btn" id="clear" hidden aria-label="Effacer la recherche"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+          <button class="icon-btn" id="locateInput" title="Autour de moi" aria-label="Autour de moi"><svg class="ico" aria-hidden="true"><use href="#i-locate"/></svg></button>
         </div>
-
-        <div class="panel-scroll">
-          <section class="hero">
-            <span class="eyebrow"><i></i> Base indépendante</span>
-            <h1>À chaque voiture, sa <em>méthode de lavage.</em></h1>
-            <p>Rouleaux, lance haute pression, detailing professionnel ou robot sans brosses : trouve l’équipement qui te convient.</p>
-            <div class="hero-stats">
-              <div><strong id="heroStationCount">—</strong><span>stations affichées</span></div>
-              <div><strong id="contactlessCount">—</strong><span>sans contact auto</span></div>
-              <div><strong id="otherCount">—</strong><span>méthodes de lavage</span></div>
-            </div>
-          </section>
-
-          <button class="locate-primary" id="locatePrimary" type="button">
-            <span class="locate-primary-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></span>
-            <span><strong>Autour de moi</strong><small>Trier les stations par distance</small></span>
-            <b>→</b>
-          </button>
-
-          <section class="wash-methods" aria-label="Méthode de lavage">
-            <h2>Quel type de lavage ?</h2>
-            <div class="quick-filters">
-              <button class="filter-chip active" id="filterAll" type="button" data-filter="all">Tous les types</button>
-              <button class="filter-chip method" id="filterContactless" type="button" data-filter="contactless"><strong>Sans contact automatique <span data-type-count="contactless">—</span></strong><small>Robot ou portique · sans brosses</small></button>
-              <button class="filter-chip method" type="button" data-filter="rollers"><strong>Rouleaux automatique <span data-type-count="rollers">—</span></strong><small>Portique ou tunnel · contact mécanique</small></button>
-              <button class="filter-chip method" type="button" data-filter="pressure"><strong>Haute pression manuelle <span data-type-count="pressure">—</span></strong><small>Lance à tenir · jet sans contact</small></button>
-              <button class="filter-chip method" type="button" data-filter="hand"><strong>Detailing professionnel <span data-type-count="hand">—</span></strong><small>Lavage à la main · soin et finition</small></button>
-            </div>
-            <p class="method-help">Une station peut proposer plusieurs méthodes. La haute pression manuelle est distincte du sans-contact automatique. Le lavage à la main est réservé aux professionnels du detailing identifiés.</p>
-            <div class="secondary-filters">
-              <button class="filter-chip" id="filterPrecise" type="button" data-filter="precise">Position précise</button>
-              <button class="filter-chip" id="filterFavorites" type="button" data-filter="favorites">★ Favoris <span id="favoriteCount">0</span></button>
-            </div>
-          </section>
-
-          <details class="route-card" id="routeCard">
-            <summary class="section-heading">
-              <div>
-                <span class="section-kicker">Sur la route</span>
-                <strong>Planifier un trajet</strong>
-              </div>
-              <span class="route-summary-action" aria-hidden="true">
-                <span>Ouvrir</span>
-                <svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg>
-              </span>
-            </summary>
-
-            <div class="route-card-body">
-              <div class="route-card-toolbar">
-                <span>Départ et arrivée en France</span>
-                <button id="clearRoute" type="button" class="text-button" hidden>Effacer le trajet</button>
-              </div>
-
-              <form id="routeForm">
-              <div class="route-inputs">
-                <div class="autocomplete-field">
-                  <label class="route-field">
-                    <span class="route-dot start"></span>
-                    <input id="startInput" autocomplete="off" role="combobox" aria-label="Adresse de départ" aria-autocomplete="list" aria-controls="startSuggestions" aria-expanded="false" required placeholder="Départ">
-                  </label>
-                  <div class="suggestions" id="startSuggestions" role="listbox" aria-label="Suggestions de départ" hidden></div>
-                </div>
-                <span class="route-line" aria-hidden="true"></span>
-                <div class="autocomplete-field">
-                  <label class="route-field">
-                    <span class="route-dot end"></span>
-                    <input id="endInput" autocomplete="off" role="combobox" aria-label="Adresse d’arrivée" aria-autocomplete="list" aria-controls="endSuggestions" aria-expanded="false" required placeholder="Arrivée">
-                  </label>
-                  <div class="suggestions" id="endSuggestions" role="listbox" aria-label="Suggestions d’arrivée" hidden></div>
-                </div>
-              </div>
-              <button class="route-button" type="submit">
-                <span>Afficher les stations sur ma route</span>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-              </button>
-              </form>
-
-              <div id="routeSummary" class="route-summary" aria-live="polite"></div>
-
-              <div class="route-filter" id="routeFilterBlock" hidden>
-              <div class="toggle-row">
-                <div>
-                  <strong>Limiter au trajet</strong>
-                  <small id="routeNearbyFilter">Stations proches du tracé</small>
-                </div>
-                <label class="switch">
-                  <input id="routeFilter" type="checkbox" disabled>
-                  <span></span>
-                </label>
-              </div>
-              <label class="range-wrap" for="distanceRange">
-                <span>Distance max. au tracé</span>
-                <output id="distanceOutput">15 km</output>
-              </label>
-              <input id="distanceRange" type="range" min="5" max="30" step="5" value="15" disabled>
-              <div class="distance-presets" aria-label="Choisir la distance au trajet">
-                <button type="button" data-distance="5" disabled>5</button>
-                <button type="button" data-distance="10" disabled>10</button>
-                <button type="button" data-distance="15" class="active" disabled>15</button>
-                <button type="button" data-distance="20" disabled>20</button>
-                <button type="button" data-distance="30" disabled>30 km</button>
-              </div>
-              </div>
-            </div>
+        <button id="filterButton" aria-label="Tous les filtres" class="icon-btn" title="Tous les filtres"><svg class="ico" aria-hidden="true"><use href="#i-sliders"/></svg><em hidden></em></button>
+      </div>
+      <div class="between method-title"><strong>Type de lavage</strong><button class="link" id="allTypes">Tous les types</button></div>
+      <div id="types" role="group" aria-label="Méthodes de lavage"></div>
+      <div id="active" class="row" hidden></div>
+    </section>
+    <section class="map-area" aria-label="Carte interactive">
+      <div id="map" aria-label="Carte des stations de lavage"></div>
+      <button id="searchArea" class="float row" hidden><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg> Rechercher dans cette zone</button>
+      <div class="map-buttons">
+        <button class="float icon-btn" id="locate" title="Me localiser" aria-label="Me localiser"><svg class="ico" aria-hidden="true"><use href="#i-locate"/></svg></button>
+        <div class="float scale">
+          <button class="icon-btn" id="in" title="Zoom avant" aria-label="Zoom avant"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button>
+          <button class="icon-btn" id="out" title="Zoom arrière" aria-label="Zoom arrière"><svg class="ico" aria-hidden="true"><use href="#i-minus"/></svg></button>
+        </div>
+        <button class="float icon-btn" id="fit" title="Cadrer les résultats" aria-label="Cadrer les résultats"><svg class="ico" aria-hidden="true"><use href="#i-fit"/></svg></button>
+      </div>
+      <div id="legend" class="float">
+        <button id="toggleLegend" class="row" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg> Légende <svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+        <div id="legendList" hidden></div>
+      </div>
+      <article id="station" class="float" hidden aria-label="Fiche station">
+        <div class="between card-tools">
+          <span id="detailLabel" class="row"></span>
+          <div class="row">
+            <button class="icon-btn" id="share" aria-label="Partager cette station" title="Partager"><svg class="ico" aria-hidden="true"><use href="#i-share"/></svg></button>
+            <button class="icon-btn fav" id="save" aria-label="Ajouter aux favoris"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg></button>
+            <button class="icon-btn" id="close" aria-label="Fermer la fiche"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+          </div>
+        </div>
+        <div class="detail-body">
+          <h2 tabindex="-1" id="detailName"></h2>
+          <div id="address"></div>
+          <div id="badges"></div>
+          <div id="services"></div>
+          <div id="warning" hidden></div>
+          <details id="sources"><summary class="row"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg> Fiche et sources <svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></summary><div id="sourceBody"></div></details>
+          <details id="notes"><summary class="row"><svg class="ico" aria-hidden="true"><use href="#i-note"/></svg> <span id="noteLabel">Ajouter une note</span> <svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+            <textarea maxlength="1000" id="note" rows="3" aria-label="Ma note personnelle" placeholder="Tarif payé, programme choisi, résultat…"></textarea>
+            <small id="noteStatus" aria-live="polite"></small>
           </details>
-
-          <section class="results-section">
-            <div class="section-heading results-heading">
-              <div>
-                <span class="section-kicker">Résultats</span>
-                <strong>Stations</strong>
-              </div>
-              <label class="sort-control">
-                <span class="sr-only">Trier les stations</span>
-                <select id="sortSelect" aria-label="Trier les stations">
-                  <option value="smart">Pertinence</option>
-                  <option value="distance">Distance</option>
-                  <option value="name">Nom</option>
-                </select>
-              </label>
-              <span class="count" id="stationCount" aria-live="polite">—</span>
-            </div>
-            <div id="activeContext" class="active-context" hidden></div>
-            <div id="stationList" class="station-list"></div>
-          </section>
         </div>
-
-        <footer>
-          <span>OpenStreetMap · OSRM</span>
-          <button id="aboutButton" class="text-button" type="button">Méthode & sources</button>
-        </footer>
-      </aside>
-
-      <button class="panel-backdrop" id="panelBackdrop" type="button" aria-label="Fermer le panneau"></button>
-
-      <section class="map-wrap" aria-label="Carte des stations">
-        <div id="map"></div>
-
-        <div class="map-top-controls">
-          <div class="map-pill"><i></i><span id="mapPillText">Stations documentées</span></div>
+        <div class="detail-actions row">
+          <a class="outline row" id="maps" target="_blank" rel="noopener noreferrer">Google Maps <svg class="ico" aria-hidden="true"><use href="#i-external"/></svg></a>
+          <button class="primary" id="go"><svg class="ico" aria-hidden="true"><use href="#i-direction"/></svg> Itinéraire</button>
         </div>
-
-        <details class="map-legend">
-          <summary>
-            <span class="legend-dots" aria-hidden="true"><i class="contactless"></i><i class="rollers"></i><i class="pressure"></i><i class="hand"></i></span>
-            <span>Légende</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
-          </summary>
-          <div class="legend-panel">
-            <span><i class="contactless"></i>Sans contact auto</span>
-            <span><i class="rollers"></i>Rouleaux</span>
-            <span><i class="pressure"></i>Haute pression</span>
-            <span><i class="hand"></i>Detailing</span>
-          </div>
-        </details>
-
-        <div class="map-status" id="mapStatus" role="status">Chargement des stations…</div>
-
-        <article class="selection-card" id="selectionCard" aria-live="polite" hidden>
-          <button class="selection-close" id="selectionClose" type="button" aria-label="Fermer la fiche de la station">
-            <svg class="close-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
-          </button>
-          <div class="selection-topline">
-            <span class="selection-tag" id="selectionTag">Station documentée</span>
-            <button class="favorite-button" id="selectionFavorite" type="button" aria-label="Ajouter aux favoris" title="Favori">☆</button>
-          </div>
-          <strong id="selectionName"></strong>
-          <p id="selectionAddress"></p>
-          <div class="selection-badges" id="selectionBadges"></div>
-          <div id="selectionVerification"></div>
-          <div id="selectionLinks"></div>
-          <div class="selection-actions">
-            <span id="selectionDistance">Station documentée</span>
-            <button id="selectionDirections" class="directions-trigger" type="button">Itinéraire <b>→</b></button>
-          </div>
-        </article>
-
-        <button class="mobile-panel-button" id="mobilePanelButton" type="button" aria-controls="mobilePanel" aria-expanded="false">
-          <span class="mobile-button-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M11 4a7 7 0 1 0 4.9 12l4.1 4M8 11h6M11 8v6"/></svg></span>
-          <span class="mobile-button-copy"><strong>Rechercher</strong><small id="mobileCount">Stations</small></span>
-          <svg class="mobile-button-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 14 5-5 5 5"/></svg>
-        </button>
-      </section>
-    </main>
-  </div>
-
-  <dialog id="aboutDialog">
-    <button class="dialog-close" id="closeDialog" aria-label="Fermer"><svg class="close-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-    <span class="eyebrow">Transparence</span>
-    <h2>Des méthodes distinctes, des sources visibles.</h2>
-    <p><strong>Sans contact automatique</strong> : robot ou portique sans brosses, avec un programme documenté. <strong>Rouleaux automatique</strong> : portique ou tunnel avec contact mécanique.</p>
-    <p><strong>Haute pression manuelle</strong> : lance utilisée soi-même. Le jet peut nettoyer sans toucher la carrosserie ; cela ne garantit pas l’absence d’une brosse optionnelle. <strong>Detailing professionnel</strong> : prestation de detailing professionnel documentée ; un simple service de lavage à la main ne suffit pas.</p>
-    <p>Une station peut apparaître dans plusieurs méthodes. Total Wash est une enseigne, pas une méthode. Seules les stations dont au moins une méthode est identifiée sont affichées. Les données OpenStreetMap sont communautaires ; elles ne prouvent pas à elles seules un cycle automatique sans brosses.</p>
-    <p>Le filtre d’itinéraire mesure la distance géométrique entre une station et le tracé OSRM. Il ne correspond pas encore au détour routier aller-retour réel.</p>
-    <div class="dialog-links"><a href="SOURCES.md" target="_blank" rel="noopener">Sources sans contact →</a><a href="SOURCES-AUTRES.md" target="_blank" rel="noopener">Sources autres lavages →</a></div>
+      </article>
+    </section>
+    <section id="results" aria-label="Stations trouvées">
+      <div class="result-head between">
+        <div class="grip"></div>
+        <h2 id="count" aria-live="polite">Chargement…</h2>
+        <label id="sorting" class="row"><svg class="ico" aria-hidden="true"><use href="#i-sort"/></svg> <select id="sort" aria-label="Trier les stations"><option value="smart">Pertinence</option><option value="distance">Distance</option><option value="name">Nom</option></select><svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></label>
+        <button class="link" id="expand" aria-controls="list" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg> Liste</button>
+      </div>
+      <div id="list"><noscript>Active JavaScript pour consulter les stations.</noscript></div>
+    </section>
+  </main>
+  <div id="toast" role="status" hidden></div>
+  <dialog id="filters" aria-labelledby="filtersTitle">
+    <div class="between"><h2 id="filtersTitle">Tous les filtres</h2><button class="icon-btn" data-close aria-label="Fermer"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <form id="filtersForm">
+      <h3>Types de lavage</h3>
+      <p>Au moins une des méthodes choisies.</p>
+      <div class="options" id="methods"></div>
+      <h3>Équipements et services</h3>
+      <p>Tous les services cochés doivent être renseignés.</p>
+      <div class="options" id="equipment"></div>
+      <h3>Autres critères</h3>
+      <div class="options" id="extra"></div>
+      <div class="between filter-actions"><button type="button" class="link" id="resetFilters">Réinitialiser</button><button type="submit" class="primary" id="apply">Appliquer</button></div>
+    </form>
   </dialog>
-
-  <dialog id="directionsDialog" class="directions-dialog">
-    <button class="dialog-close" id="closeDirectionsDialog" type="button" aria-label="Fermer"><svg class="close-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-    <span class="eyebrow">Navigation</span>
-    <h2 id="directionsStationName">Choisir une application</h2>
-    <p>Le trajet vers cette station s’ouvrira dans l’application choisie.</p>
-    <div class="navigation-apps">
-      <a id="googleMapsLink" class="navigation-app google" href="#" target="_blank" rel="noopener">
-        <span class="navigation-app-icon" aria-hidden="true">G</span><span><strong>Google Maps</strong><small>Itinéraire en voiture</small></span><b>→</b>
-      </a>
-      <a id="wazeLink" class="navigation-app waze" href="#" target="_blank" rel="noopener">
-        <span class="navigation-app-icon" aria-hidden="true">W</span><span><strong>Waze</strong><small>Navigation et trafic</small></span><b>→</b>
-      </a>
-      <a id="appleMapsLink" class="navigation-app apple" href="#" target="_blank" rel="noopener">
-        <span class="navigation-app-icon" aria-hidden="true">A</span><span><strong>Apple Plans</strong><small>Ouvrir dans Plans</small></span><b>→</b>
-      </a>
+  <dialog id="about" aria-labelledby="guideTitle">
+    <div class="between"><h2 id="guideTitle">Guide du lavage</h2><button class="icon-btn" data-close aria-label="Fermer"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <div id="guideList"></div>
+    <details><summary class="row"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg> Méthode et sources <svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+      <p>Les stations peuvent proposer plusieurs méthodes. Les installations sont recensées sur documents. Vérifie le programme, son prix et les horaires avant un détour.</p>
+      <p>Le classement sans contact exige un programme automatique sans brosse documenté. Le detailing exige une finition professionnelle identifiée. Seules les stations avec au moins une méthode établie sont affichées.</p>
+      <p>En zoomant, des points communautaires OpenStreetMap peuvent compléter la liste. Les distances vers ta position ou le tracé sont à vol d’oiseau. Les favoris et les notes restent dans ce navigateur.</p>
+      <div class="source-links">
+        <a href="SOURCES.md" target="_blank" rel="noopener">Sans contact <svg class="ico" aria-hidden="true"><use href="#i-external"/></svg></a>
+        <a href="SOURCES-AUTRES.md" target="_blank" rel="noopener">Autres centres <svg class="ico" aria-hidden="true"><use href="#i-external"/></svg></a>
+        <a href="SOURCES-TOTALWASH.md" target="_blank" rel="noopener">Total Wash <svg class="ico" aria-hidden="true"><use href="#i-external"/></svg></a>
+      </div>
+      <p>Carte nationale Natural Earth. Détail et données © contributeurs OpenStreetMap. Recherche de communes via la Géoplateforme, itinéraires via OSRM.</p>
+    </details>
+  </dialog>
+  <dialog id="directions" aria-labelledby="dest">
+    <div class="between"><h2>Itinéraire</h2><button class="icon-btn" data-close aria-label="Fermer"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <p id="dest"></p>
+    <div id="navApps"></div>
+  </dialog>
+  <dialog id="routeDialog" aria-labelledby="routeTitle">
+  <header class="between">
+    <h2 id="routeTitle">Planifier un trajet</h2>
+    <button class="icon-btn" type="button" id="routeClose" aria-label="Fermer"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+  </header>
+  <p>Trouve les stations sur ton parcours en France.</p>
+  <form id="routeForm">
+    <div class="trip-stops">
+      <div class="trip-stop">
+        <label for="startInput">Départ</label>
+        <div class="trip-field row">
+          <span class="trip-start" aria-hidden="true"></span>
+          <input id="startInput" type="text" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="startSuggestions" aria-expanded="false" required maxlength="200" placeholder="Ville ou adresse">
+          <button type="button" id="routeLocate" class="icon-btn" title="Partir de ma position" aria-label="Partir de ma position"><svg class="ico" aria-hidden="true"><use href="#i-locate"/></svg></button>
+        </div>
+        <ul class="trip-options" id="startSuggestions" role="listbox" aria-label="Suggestions de départ" hidden></ul>
+      </div>
+      <button type="button" id="routeSwap" class="icon-btn" title="Inverser le trajet" aria-label="Inverser le départ et l’arrivée"><svg class="ico" aria-hidden="true"><use href="#i-swap"/></svg></button>
+      <div class="trip-stop">
+        <label for="endInput">Arrivée</label>
+        <div class="trip-field row">
+          <svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>
+          <input id="endInput" type="text" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="endSuggestions" aria-expanded="false" required maxlength="200" placeholder="Ville ou adresse">
+        </div>
+        <ul class="trip-options" id="endSuggestions" role="listbox" aria-label="Suggestions d’arrivée" hidden></ul>
+      </div>
     </div>
-  </dialog>
+    <div class="between">
+      <label for="distanceRange">Distance au trajet</label>
+      <output for="distanceRange" id="distanceOutput">5 km</output>
+    </div>
+    <input id="distanceRange" type="range" min="1" max="30" step="1" value="5" aria-describedby="routeAccuracy">
+    <small id="routeAccuracy">Distance à vol d’oiseau entre la station et le tracé. Le détour par la route peut être plus long.</small>
+    <div id="routeSummary" role="status" aria-live="polite"></div>
+    <button class="primary" type="submit"><svg class="ico" aria-hidden="true"><use href="#i-route"/></svg><span>Calculer le trajet</span></button>
+    <button id="clearRoute" class="link" type="button" hidden>Effacer le trajet</button>
+  </form>
+</dialog>
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
-  <script src="app.js?v=polish-20261001" defer></script>
 </body>
 </html>
