@@ -120,20 +120,299 @@
   },
   {
     "id": 1007,
-    "kind": "other",
+    "kind": "contactless",
     "nom": "Station de Lavage Caen Louvigny",
     "adresse": "Rue Edouard Boubat, 14111 Louvigny, France",
     "latitude": 49.157917,
     "longitude": -0.391901,
     "wash_type": "rouleaux_haute_pression",
-    "wash_type_label": "Rouleaux SoftCare + haute pression",
+    "wash_type_label": "Robot sans brosse, rouleaux et haute pression",
     "sources": [
-      "https://www.station-lavage-caen-louvigny.fr/"
+      "https://www.station-lavage-caen-louvigny.fr/",
+      "https://360-wash.com/blog/nouveau-robot-360-wash-louvigny"
     ],
-    "date_controle": "2026-09-29",
+    "date_controle": "2026-12-13",
     "precision_position": "Position issue du recensement précédent de la station ; l’adresse actuelle officielle est rue Edouard Boubat.",
     "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Station%20de%20Lavage%20Caen%20Louvigny%20Rue%20Edouard%20Boubat%2014111%20Louvigny",
     "google_maps_type": "recherche",
-    "verification_equipement": "Le site officiel annonce un portique automatique équipé de brosses SoftCare et des pistes de lavage haute pression."
+    "verification_equipement": "Pour un lavage automatique sans brosse, choisis le robot 360° Wash, renouvelé en octobre 2026 selon le fabricant. La station présente aussi un portique à rouleaux SoftCare et des pistes à la lance.",
+    "wash_types": [
+      "contactless",
+      "rollers",
+      "pressure"
+    ],
+    "services": [
+      "Rouleaux",
+      "Haute pression",
+      "Aspirateur / Souffleur",
+      "Gonfleur de pneus",
+      "Lavage deux roues"
+    ]
+  },
+  {
+    "id": 3001,
+    "kind": "other",
+    "nom": "Lavengo Bonneville",
+    "adresse": "12 rue des Cygnes, 74130 Bonneville, France",
+    "latitude": 46.073433,
+    "longitude": 6.421178,
+    "wash_types": [
+      "pressure"
+    ],
+    "wash_type": "haute_pression",
+    "wash_type_label": "Haute pression libre-service",
+    "services": [
+      "Haute pression"
+    ],
+    "sources": [
+      "https://lavage-auto-proximite.fr/haute-savoie/bonneville",
+      "https://mon-service-france.fr/fiche/lavengo-bonneville-bonneville/",
+      "https://www.mavilleenpoche.fr/commerce/lavage-automobile-175042/"
+    ],
+    "date_controle": "2026-12-13",
+    "precision_position": "Point de lavage répertorié dans le secteur de la rue des Cygnes. Entrée exacte à vérifier.",
+    "position_source": "directory_local",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Lavengo%20Bonneville%2012%20rue%20des%20Cygnes%2C%2074130%20Bonneville&query_place_id=ChIJl8wAwRYLjEcRi9nuf9xCb7Y",
+    "google_maps_type": "recherche",
+    "verification_equipement": "La station de la rue des Cygnes propose un lavage à la lance en libre-service."
+  },
+  {
+    "id": 3002,
+    "kind": "other",
+    "nom": "Éléphant Bleu Sallanches",
+    "adresse": "801 chemin du Grand Pré, 74700 Sallanches, France",
+    "latitude": 45.92768,
+    "longitude": 6.63963,
+    "wash_types": [
+      "pressure"
+    ],
+    "wash_type": "haute_pression",
+    "wash_type_label": "Haute pression libre-service",
+    "services": [
+      "Haute pression",
+      "Aspirateur",
+      "Gonfleur de pneus"
+    ],
+    "sources": [
+      "https://lavage-auto-proximite.fr/haute-savoie/sallanches/elephant-bleu-801-chemin-du-grand-pre-89005",
+      "https://mapcarta.com/fr/W65189005"
+    ],
+    "date_controle": "2026-12-13",
+    "precision_position": "Position de la station issue d’OpenStreetMap.",
+    "position_source": "osm",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%C3%89l%C3%A9phant%20Bleu%20Sallanches%20801%20chemin%20du%20Grand%20Pr%C3%A9%2C%2074700%20Sallanches",
+    "google_maps_type": "recherche",
+    "verification_equipement": "Trois pistes haute pression, dont une à ciel ouvert. Aspirateur et gonfleur sur place."
+  },
+  {
+    "id": 3003,
+    "kind": "other",
+    "nom": "Lavengo Vétraz-Monthoux",
+    "adresse": "2 route de Taninges, 74100 Vétraz-Monthoux, France",
+    "latitude": 46.19111,
+    "longitude": 6.25142,
+    "wash_types": [
+      "pressure"
+    ],
+    "wash_type": "haute_pression",
+    "wash_type_label": "Haute pression libre-service",
+    "services": [
+      "Haute pression"
+    ],
+    "sources": [
+      "https://lavage-auto-proximite.fr/haute-savoie/vetraz-monthoux/lavengo-2-route-de-taninges-53058",
+      "https://mapcarta.com/W168153058"
+    ],
+    "date_controle": "2026-12-13",
+    "precision_position": "Position de la station issue d’OpenStreetMap.",
+    "position_source": "osm",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Lavengo%20V%C3%A9traz-Monthoux%202%20route%20de%20Taninges%2C%2074100%20V%C3%A9traz-Monthoux",
+    "google_maps_type": "recherche",
+    "verification_equipement": "Le centre propose des pistes haute pression en libre-service sur la route de Taninges."
+  },
+  {
+    "id": 3004,
+    "kind": "other",
+    "nom": "Lavengo Ville-la-Grand",
+    "adresse": "Rue des Esserts, 74100 Ville-la-Grand, France",
+    "latitude": 46.2006,
+    "longitude": 6.26381,
+    "wash_types": [
+      "pressure"
+    ],
+    "wash_type": "haute_pression",
+    "wash_type_label": "Haute pression libre-service",
+    "services": [
+      "Haute pression",
+      "Aspirateur",
+      "Carte bancaire"
+    ],
+    "sources": [
+      "https://lavage-auto-proximite.fr/haute-savoie/ville-la-grand/lavengo-rue-des-esserts-73579"
+    ],
+    "date_controle": "2026-12-13",
+    "precision_position": "Position de la station issue d’OpenStreetMap.",
+    "position_source": "osm",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Lavengo%20Ville-la-Grand%20Rue%20des%20Esserts%2C%2074100%20Ville-la-Grand",
+    "google_maps_type": "recherche",
+    "verification_equipement": "Lavage à la lance et aspirateur. Un portique est aussi signalé, sans précision sur la présence de brosses."
+  },
+  {
+    "id": 3005,
+    "kind": "other",
+    "nom": "Bul’ Top Anthy-sur-Léman",
+    "adresse": "6 boulevard du Pré Biollat, 74200 Anthy-sur-Léman, France",
+    "latitude": 46.34948,
+    "longitude": 6.43983,
+    "wash_types": [
+      "pressure"
+    ],
+    "wash_type": "haute_pression",
+    "wash_type_label": "Haute pression libre-service",
+    "services": [
+      "Haute pression",
+      "Aspirateur"
+    ],
+    "sources": [
+      "https://lavage-auto-proximite.fr/haute-savoie/anthy-sur-leman/bul-top-6-boulevard-du-pre-biollat-04010",
+      "https://www.stationdelavage.eu/stations/bul-top-581aad5c.html"
+    ],
+    "date_controle": "2026-12-13",
+    "precision_position": "Position de la station issue d’OpenStreetMap.",
+    "position_source": "osm",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Bul%E2%80%99%20Top%20Anthy-sur-L%C3%A9man%206%20boulevard%20du%20Pr%C3%A9%20Biollat%2C%2074200%20Anthy-sur-L%C3%A9man",
+    "google_maps_type": "recherche",
+    "verification_equipement": "Pistes haute pression et aspirateur dans l’espace Léman. Le type de portique reste à préciser."
+  },
+  {
+    "id": 3006,
+    "kind": "other",
+    "nom": "Autonet Allinges",
+    "adresse": "Avenue de Thonon, près du n° 930, 74200 Allinges, France",
+    "latitude": 46.34281,
+    "longitude": 6.47739,
+    "wash_types": [
+      "pressure"
+    ],
+    "wash_type": "haute_pression",
+    "wash_type_label": "Haute pression libre-service",
+    "services": [
+      "Haute pression"
+    ],
+    "sources": [
+      "https://lavage-auto-proximite.fr/haute-savoie/allinges/autonet-avenue-de-thonon-96687"
+    ],
+    "date_controle": "2026-12-13",
+    "precision_position": "Position de la station issue d’OpenStreetMap.",
+    "position_source": "osm",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Autonet%20Allinges%20Avenue%20de%20Thonon%2C%20pr%C3%A8s%20du%20n%C2%B0%20930%2C%2074200%20Allinges",
+    "google_maps_type": "recherche",
+    "verification_equipement": "La station propose une lance haute pression en libre-service. La technologie du portique n’est pas précisée."
+  },
+  {
+    "id": 3007,
+    "kind": "other",
+    "nom": "À l’eau lavage",
+    "adresse": "58 boulevard du Maréchal Juin, 26000 Valence, France",
+    "latitude": 44.91321,
+    "longitude": 4.89452,
+    "wash_types": [
+      "pressure"
+    ],
+    "wash_type": "haute_pression",
+    "wash_type_label": "Haute pression libre-service",
+    "services": [
+      "Haute pression",
+      "Carte bancaire"
+    ],
+    "sources": [
+      "https://lavage-auto-proximite.fr/drome/valence",
+      "https://mapcarta.com/fr/N4943667221"
+    ],
+    "date_controle": "2026-12-13",
+    "precision_position": "Position de la station issue d’OpenStreetMap.",
+    "position_source": "osm",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%C3%80%20l%E2%80%99eau%20lavage%2058%20boulevard%20du%20Mar%C3%A9chal%20Juin%2C%2026000%20Valence",
+    "google_maps_type": "recherche",
+    "verification_equipement": "Station haute pression en libre-service. Le paiement par carte bancaire est indiqué."
+  },
+  {
+    "id": 3008,
+    "kind": "other",
+    "nom": "H2O Crest",
+    "adresse": "Avenue Félix Rozier, près du n° 14, 26400 Crest, France",
+    "latitude": 44.7357,
+    "longitude": 5.00974,
+    "wash_types": [
+      "pressure"
+    ],
+    "wash_type": "haute_pression",
+    "wash_type_label": "Haute pression libre-service",
+    "services": [
+      "Haute pression"
+    ],
+    "sources": [
+      "https://lavage-auto-proximite.fr/drome/crest/h2o-avenue-felix-rozier-03509"
+    ],
+    "date_controle": "2026-12-13",
+    "precision_position": "Position de la station issue d’OpenStreetMap.",
+    "position_source": "osm",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=H2O%20Crest%20Avenue%20F%C3%A9lix%20Rozier%2C%20pr%C3%A8s%20du%20n%C2%B0%2014%2C%2026400%20Crest",
+    "google_maps_type": "recherche",
+    "verification_equipement": "Lavage à la lance en libre-service. Un portique est aussi répertorié, sans précision sur sa technologie."
+  },
+  {
+    "id": 3009,
+    "kind": "contactless",
+    "nom": "Caudebec Automobiles — La Frénaye",
+    "adresse": "1 rue des Quatre Chemins, 76170 La Frénaye, France",
+    "latitude": 49.524448,
+    "longitude": 0.582154,
+    "wash_types": [
+      "contactless"
+    ],
+    "wash_type": "sans_contact",
+    "wash_type_label": "Robot automatique sans brosse",
+    "services": [
+      "Carte bancaire",
+      "Espèces"
+    ],
+    "sources": [
+      "https://www.caudebec-automobiles.com/station-de-lavage",
+      "https://automobile-vente-reparation.annuairefrancais.fr/la-frenaye/index.html"
+    ],
+    "date_controle": "2026-12-13",
+    "precision_position": "Position de la concession. Emprunter l’accès vers l’arrière pour rejoindre les portiques.",
+    "position_source": "directory",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Caudebec%20Automobiles%20%E2%80%94%20La%20Fr%C3%A9naye%201%20rue%20des%20Quatre%20Chemins%2C%2076170%20La%20Fr%C3%A9naye&query_place_id=ChIJWz0khThR4EcRLjQh2aQh-u0",
+    "google_maps_type": "recherche",
+    "verification_equipement": "Deux portiques PowerJet sans brosse se trouvent derrière la concession. L’accès est ouvert aux non-clients et le paiement se fait par carte ou en espèces."
+  },
+  {
+    "id": 3010,
+    "kind": "contactless",
+    "nom": "Z Wash Pugnac",
+    "adresse": "Zone d’activités de Pugnac, 33710 Pugnac, France",
+    "latitude": 45.07475,
+    "longitude": -0.49869,
+    "wash_types": [
+      "contactless"
+    ],
+    "wash_type": "sans_contact",
+    "wash_type_label": "Robot automatique sans brosse",
+    "services": [
+      "Carte bancaire"
+    ],
+    "sources": [
+      "https://www.stationdelavage.eu/stations/z-wash-pugnac-powerjet-sans-contact-5ae5cbd4.html",
+      "https://entreprises.grand-cubzaguais.fr/etablissements/7230-z-wash",
+      "https://autolavage.net/33/pugnac/z-wash-pugnac-powerjet-sans-contact-c3r"
+    ],
+    "date_controle": "2026-12-13",
+    "precision_position": "Coordonnées publiées par StationDeLavage.eu. Entrée du portique à confirmer sur place.",
+    "position_source": "directory",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Z%20Wash%20Pugnac%20Zone%20d%E2%80%99activit%C3%A9s%20de%20Pugnac%2C%2033710%20Pugnac&query_place_id=ChIJi8ThweAvAEgRkF0CzwOGMso",
+    "google_maps_type": "recherche",
+    "verification_equipement": "Les annuaires identifient un portique PowerJet sans brosse dans la zone d’activités. Paiement par carte bancaire signalé."
   }
 ]

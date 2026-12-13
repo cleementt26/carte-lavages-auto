@@ -1,0 +1,73 @@
+#routeDialog {
+  --trip-tint: #edf4ff;
+  color: var(--ink);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  max-height: calc(100dvh - 24px);
+}
+#routeDialog h2 { margin: 0; font-size: 22px; letter-spacing: -.04em }
+#routeDialog header { margin-right: -6px }
+#routeDialog p { font-size: 14px; color: var(--muted); line-height: 1.55; margin: 3px 0 20px }
+#routeDialog label { font-size: 13px; font-weight: 700 }
+#routeDialog small { display: block; font-size: 12px; line-height: 1.5; color: var(--muted) }
+.trip-stops { position: relative; margin: 0 0 23px; padding-right: 49px; display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr) }
+.trip-stop { position: relative }
+.trip-field {
+  gap: 10px;
+  height: 48px;
+  padding: 0 4px 0 13px;
+  border-radius: 13px;
+  border: 1px solid var(--line);
+  margin-top: 6px;
+  color: var(--blue);
+}
+.trip-field:focus-within { border-color: var(--blue); box-shadow: 0 0 0 3px var(--trip-tint) }
+.trip-field > .ico { flex: 0 0 18px }
+.trip-start { width: 12px; height: 12px; box-sizing: border-box; flex: none; margin: 0 3px; border: 3px solid var(--blue); border-radius: 50% }
+.trip-field input {
+  color: var(--ink);
+  background: none;
+  border: 0;
+  outline: none;
+  padding: 0;
+  min-width: 0;
+  flex: 1;
+  font: inherit;
+  font-size: 16px;
+  height: 100%;
+}
+#routeLocate, #routeSwap { color: var(--blue); flex: none }
+#routeSwap { position: absolute; right: 0; top: calc(50% - 8px); background: var(--trip-tint); border-radius: 50% }
+.trip-options {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: -49px;
+  list-style: none;
+  padding: 5px;
+  margin: 6px 0 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  max-height: 168px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 8px 26px #152b4c1a;
+  z-index: 3;
+}
+.trip-options li { cursor: pointer; border-radius: 10px; padding: 10px; font-size: 14px; font-weight: 650; line-height: 1.5 }
+.trip-options li:hover, .trip-options [aria-selected="true"] { color: var(--blue); background: var(--trip-tint) }
+.trip-options small { font-weight: 500 }
+#distanceRange { margin: 5px 0 7px; padding: 0; height: 26px; cursor: pointer; accent-color: var(--blue); width: 100% }
+#distanceOutput { font-size: 14px; background: var(--trip-tint); color: var(--blue); padding: 4px 10px; border-radius: 8px; font-weight: 750 }
+#routeSummary:not(:empty) { font-size: 13px; line-height: 1.5; padding: 11px 13px; background: var(--trip-tint); border-radius: 12px; margin-top: 14px; overflow-wrap: anywhere }
+#routeSummary strong { display: block; font-size: 16px; margin-bottom: 3px }
+#routeSummary.error { color: #a52c3b; background: #fff1f2 }
+#routeForm .primary { width: 100%; margin-top: 18px; min-height: 46px; justify-content: center }
+#routeForm button:disabled { opacity: .6; cursor: progress }
+#clearRoute { width: 100%; margin-top: 9px; justify-content: center; min-height: 34px }
+@media (max-width: 400px) {
+  #routeDialog { padding: 18px }
+  #routeDialog h2 { font-size: 20px }
+  .trip-field { padding-left: 8px; gap: 6px }
+}

@@ -1,13 +1,5 @@
 [
   {
-    "id": 5,
-    "nom": "Station de Lavage Caen Louvigny",
-    "adresse": "12 rue des Anémones, 14111 Louvigny, France",
-    "latitude": 49.157917,
-    "longitude": -0.391901,
-    "motif": "Installation historique 360° Wash (2020), mais le site actuel de la station décrit un portique SoftCare à rouleaux. Ne pas afficher sans nouvelle preuve du robot. Source : https://www.station-lavage-caen-louvigny.fr/"
-  },
-  {
     "id": 15,
     "nom": "Lavage automobile Riom",
     "adresse": "49 rue Grenier, 63200 Riom, France",
